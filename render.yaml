@@ -1,11 +1,12 @@
 services:
   - type: web
     name: legacypatrimony
-    runtime: static
+    runtime: node
     plan: free
     buildCommand: ""
-    staticPublishPath: .
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
+    startCommand: npm start
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://legacypatrimony.onrender.com
+      - key: ADMIN_TOKEN
+        generateValue: true
