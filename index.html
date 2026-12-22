@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legacy Patrimony | Consultoria Imobiliária</title>
+<meta name="description" content="Legacy Patrimony — Consultoria Imobiliária. Imóveis a partir de R$ 300 mil no Brasil e oportunidades internacionais, com Dubai em destaque. Comprar, lançamentos, vender e off-market.">
+<meta property="og:title" content="Legacy Patrimony | Consultoria Imobiliária">
+<meta property="og:description" content="Imóveis no Brasil e Internacional/Dubai. Fale com nossa equipe no WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/capa-bh.jpg">
+<link rel="icon" href="assets/logo-legacy.jpg">
+<style>
+:root{--preto:#0b0b0d;--preto2:#141417;--dourado:#c9a45c;--dourado2:#e6c987;--creme:#f5efe3;--cinza:#9a958a;--linha:rgba(201,164,92,.25)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--preto);color:var(--creme);font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+.sans{font-family:Arial,Helvetica,sans-serif}
+a{color:var(--dourado2);text-decoration:none}
+img{max-width:100%;display:block}
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(11,11,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+.barra{max-width:1200px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 18px}
+.barra img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--dourado)}
+.marca{font-size:1.15rem;letter-spacing:.06em}
+.marca small{display:block;font-size:.62rem;letter-spacing:.28em;color:var(--dourado);text-transform:uppercase;font-family:Arial,sans-serif}
+nav{margin-left:auto;display:flex;gap:18px;align-items:center;font-family:Arial,sans-serif;font-size:.85rem}
+nav a{color:var(--creme)}
+nav a:hover{color:var(--dourado2)}
+.idiomas button{background:none;border:1px solid var(--linha);color:var(--creme);padding:4px 8px;border-radius:20px;cursor:pointer;font-size:.72rem}
+.idiomas button.ativo{background:var(--dourado);color:#000;border-color:var(--dourado)}
+@media(max-width:760px){nav a.oculta{display:none}.marca{font-size:1rem}}
+.hero{min-height:92vh;display:flex;align-items:flex-end;background:linear-gradient(rgba(11,11,13,.25),rgba(11,11,13,.92) 78%),url('assets/capa-bh.jpg') center/cover;padding:120px 18px 56px}
+.hero-in{max-width:1200px;margin:auto;width:100%}
+.hero .selo{font-family:Arial,sans-serif;letter-spacing:.3em;font-size:.7rem;color:var(--dourado2);text-transform:uppercase}
+.hero h1{font-size:clamp(2.2rem,6vw,4.2rem);font-weight:normal;line-height:1.12;margin:14px 0}
+.hero p{max-width:640px;color:#e8e0cd;font-family:Arial,sans-serif;font-size:1rem}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;padding:14px 26px;border-radius:40px;font-family:Arial,sans-serif;font-size:.9rem;cursor:pointer;border:1px solid var(--dourado)}
+.btn-ouro{background:var(--dourado);color:#111;font-weight:bold}
+.btn-linha{color:var(--dourado2);background:rgba(0,0,0,.35)}
+section{max-width:1200px;margin:auto;padding:70px 18px}
+h2{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:normal;margin-bottom:8px}
+h2 .ouro{color:var(--dourado)}
+.sub{color:var(--cinza);font-family:Arial,sans-serif;max-width:720px;margin-bottom:30px}
+.busca{display:flex;gap:10px;flex-wrap:wrap;background:var(--preto2);border:1px solid var(--linha);border-radius:16px;padding:16px;margin-bottom:34px}
+.busca input,.busca select{flex:1;min-width:160px;background:#0f0f12;border:1px solid var(--linha);color:var(--creme);padding:13px 14px;border-radius:10px;font-family:Arial,sans-serif;font-size:.95rem}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:26px}
+.card{background:var(--preto2);border:1px solid var(--linha);border-radius:18px;overflow:hidden;cursor:pointer;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--dourado)}
+.card .foto{position:relative;aspect-ratio:4/3;overflow:hidden}
+.card .foto img{width:100%;height:100%;object-fit:cover}
+.card .cod{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.72);color:var(--dourado2);font-family:Arial,sans-serif;font-size:.7rem;letter-spacing:.12em;padding:5px 10px;border-radius:20px;border:1px solid var(--linha)}
+.card .toque{position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,.72);color:#fff;font-family:Arial,sans-serif;font-size:.7rem;padding:5px 10px;border-radius:20px}
+.card .corpo{padding:18px}
+.card .preco{font-size:1.45rem;color:var(--dourado2)}
+.card h3{font-weight:normal;font-size:1.12rem;margin:6px 0 2px}
+.card .local{color:var(--cinza);font-family:Arial,sans-serif;font-size:.85rem}
+.card .specs{color:#d8d0ba;font-family:Arial,sans-serif;font-size:.82rem;margin-top:10px;border-top:1px solid var(--linha);padding-top:10px}
+.aviso{font-family:Arial,sans-serif;font-size:.78rem;color:var(--cinza);margin-top:22px}
+.dubai{background:linear-gradient(rgba(11,11,13,.82),rgba(11,11,13,.94)),url('assets/capa-bh.jpg') center/cover;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.dubai section{padding-top:80px;padding-bottom:80px}
+.estrutura{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.bloco{background:var(--preto2);border:1px solid var(--linha);border-radius:16px;padding:24px}
+.bloco h3{color:var(--dourado2);font-weight:normal;margin-bottom:8px}
+.bloco p{font-family:Arial,sans-serif;font-size:.9rem;color:#ddd5c0}
+.equipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;max-width:760px}
+.pessoa{background:var(--preto2);border:1px solid var(--linha);border-radius:18px;overflow:hidden;text-align:center;padding-bottom:22px}
+.pessoa img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:top}
+.pessoa h3{font-weight:normal;font-size:1.3rem;margin-top:16px}
+.pessoa span{font-family:Arial,sans-serif;color:var(--dourado);letter-spacing:.22em;font-size:.7rem;text-transform:uppercase}
+.form{display:grid;gap:12px;max-width:560px}
+.form input,.form textarea,.form select{background:#0f0f12;border:1px solid var(--linha);color:var(--creme);padding:14px;border-radius:10px;font-family:Arial,sans-serif;font-size:.95rem;width:100%}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+@media(max-width:820px){.duas{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--linha);padding:44px 18px 90px;text-align:center;color:var(--cinza);font-family:Arial,sans-serif;font-size:.82rem}
+footer img{width:56px;height:56px;border-radius:50%;margin:0 auto 14px;object-fit:cover;border:1px solid var(--dourado)}
+.whats-fixo{position:fixed;right:16px;bottom:16px;z-index:60;background:#25d366;color:#06351a;font-family:Arial,sans-serif;font-weight:bold;padding:15px 22px;border-radius:40px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(5,5,7,.94);display:none;overflow-y:auto;padding:22px 14px 60px}
+.modal.aberto{display:block}
+.modal-in{max-width:920px;margin:auto;background:var(--preto2);border:1px solid var(--linha);border-radius:20px;overflow:hidden}
+.modal .foto-grande{position:relative;cursor:zoom-in}
+.modal .foto-grande img{width:100%;max-height:62vh;object-fit:cover}
+.fechar{position:sticky;top:0;float:right;z-index:5;background:rgba(0,0,0,.8);color:#fff;border:1px solid var(--dourado);width:44px;height:44px;border-radius:50%;font-size:1.2rem;cursor:pointer;margin:12px}
+.modal .corpo{padding:26px}
+.modal .preco{font-size:2rem;color:var(--dourado2)}
+.modal ul{font-family:Arial,sans-serif;color:#ddd5c0;margin:14px 0 14px 20px;font-size:.95rem}
+.lightbox{position:fixed;inset:0;z-index:90;background:#000;display:none;align-items:center;justify-content:center}
+.lightbox.aberto{display:flex}
+.lightbox img{max-width:100vw;max-height:100vh;object-fit:contain}
+.lb-fechar{position:absolute;top:16px;right:16px;background:rgba(0,0,0,.7);color:#fff;border:1px solid var(--dourado);width:48px;height:48px;border-radius:50%;font-size:1.3rem;cursor:pointer}
+.cookies{position:fixed;left:14px;right:14px;bottom:14px;z-index:70;background:#17171b;border:1px solid var(--linha);border-radius:14px;padding:16px;font-family:Arial,sans-serif;font-size:.82rem;display:none;max-width:760px;margin:auto}
+.cookies button{background:var(--dourado);border:none;padding:9px 18px;border-radius:30px;font-weight:bold;cursor:pointer;margin-left:10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="barra">
+    <img src="assets/logo-legacy.jpg" alt="Legacy Patrimony">
+    <div class="marca">LEGACY PATRIMONY<small data-i="assinatura">Consultoria Imobiliária</small></div>
+    <nav>
+      <a href="#brasil" data-i="navBrasil">Brasil</a>
+      <a href="#internacional" data-i="navIntl">Internacional</a>
+      <a href="#equipe" class="oculta" data-i="navEquipe">Equipe</a>
+      <a href="#anunciar" class="oculta" data-i="navAnunciar">Anunciar</a>
+      <span class="idiomas">
+        <button data-lang="pt" class="ativo">PT</button><button data-lang="en">EN</button><button data-lang="es">ES</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-in">
+    <div class="selo" data-i="heroSelo">Brasil · Internacional · Dubai</div>
+    <h1 data-i="heroTitulo">Seu próximo imóvel, com consultoria de verdade.</h1>
+    <p data-i="heroTexto">Imóveis a partir de R$ 300 mil, lançamentos e oportunidades off-market no Brasil, e projetos internacionais com Dubai em destaque. Atendimento direto com nossa equipe, do primeiro clique à escritura.</p>
+    <div class="ctas">
+      <a class="btn btn-ouro" href="#brasil" data-i="heroBtn1">Ver imóveis</a>
+      <a class="btn btn-linha" href="https://wa.me/5531998931407?text=Ol%C3%A1!%20Vim%20pelo%20site%20Legacy%20Patrimony%20e%20quero%20atendimento." target="_blank" rel="noopener" data-i="heroBtn2">Falar no WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<section id="brasil">
+  <h2><span data-i="brTitulo1">Imóveis no</span> <span class="ouro">Brasil</span></h2>
+  <p class="sub" data-i="brSub">Seleção a partir de R$ 300 mil. Toque na foto para ver o imóvel completo e falar direto com a corretora.</p>
+  <div class="busca">
+    <input id="busca" type="search" placeholder="Buscar cidade, bairro ou condomínio…" data-i-ph="buscaPh">
+    <select id="filtroPreco">
+      <option value="0" data-i="precoTodos">Todos os preços</option>
+      <option value="1000000" data-i="preco1">Até R$ 1 milhão</option>
+      <option value="3000000" data-i="preco3">Até R$ 3 milhões</option>
+      <option value="999999999" data-i="precoAcima">Acima de R$ 3 milhões</option>
+    </select>
+    <select id="ordenar">
+      <option value="padrao" data-i="ordPadrao">Ordenar: destaque</option>
+      <option value="menor" data-i="ordMenor">Menor preço</option>
+      <option value="maior" data-i="ordMaior">Maior preço</option>
+    </select>
+  </div>
+  <div class="grade" id="grade"></div>
+  <p class="aviso" data-i="avisoPrevia">Prévia para conferência da equipe: disponibilidade, preço atual e autorização de cada imóvel são confirmados antes da divulgação pública definitiva.</p>
+</section>
+
+<div class="dubai" id="internacional">
+  <section>
+    <h2><span data-i="intlTitulo1">Internacional</span> · <span class="ouro">Dubai</span></h2>
+    <p class="sub" data-i="intlTexto">Projetos em Dubai em análise. Parceria internacional em formalização. Cadastre-se na lista VIP para receber os lançamentos assim que forem liberados para o Brasil, com tabela oficial e condições de pagamento.</p>
+    <a class="btn btn-ouro" href="#vip" data-i="intlBtn">Entrar na lista VIP Dubai</a>
+  </section>
+</div>
+
+<section>
+  <h2 data-i="estTitulo">Estrutura completa para você</h2>
+  <p class="sub" data-i="estSub">Você não compra só um imóvel: compra segurança em cada etapa.</p>
+  <div class="estrutura">
+    <div class="bloco"><h3 data-i="est1t">Equipe jurídica</h3><p data-i="est1p">Análise de documentação, contrato e escritura com acompanhamento jurídico.</p></div>
+    <div class="bloco"><h3 data-i="est2t">Correspondente bancário</h3><p data-i="est2p">Financiamento com análise nos principais bancos: Inter, Itaú, Caixa, Bradesco, Santander e C6 Bank. Aprovação sempre sujeita à análise do banco.</p></div>
+    <div class="bloco"><h3 data-i="est3t">Despachante</h3><p data-i="est3p">Documentação, regularização e trâmites de cartório sem dor de cabeça.</p></div>
+    <div class="bloco"><h3 data-i="est4t">Avaliação de imóvel</h3><p data-i="est4p">Avaliação para vender ou comprar pelo preço justo de mercado.</p></div>
+    <div class="bloco"><h3 data-i="est5t">Atendimento internacional</h3><p data-i="est5p">Suporte para investidores no Brasil e no exterior, em português, inglês e espanhol.</p></div>
+    <div class="bloco"><h3 data-i="est6t">Pós-venda</h3><p data-i="est6p">Acompanhamento depois da assinatura, até a entrega das chaves.</p></div>
+  </div>
+</section>
+
+<section id="equipe">
+  <h2 data-i="eqTitulo">Nossa equipe</h2>
+  <p class="sub" data-i="eqSub">Atendimento direto, sem robô e sem enrolação.</p>
+  <div class="equipe">
+    <div class="pessoa"><img src="assets/raquel.jpg" alt="Raquel Liberato"><h3>Raquel Liberato</h3><span data-i="corretora">Corretora</span></div>
+    <div class="pessoa"><img src="assets/robson.jpg" alt="Robson Santos"><h3>Robson Santos</h3><span data-i="corretor">Corretor</span></div>
+  </div>
+</section>
+
+<section id="anunciar">
+  <div class="duas">
+    <div>
+      <h2 data-i="anTitulo">Quer vender seu imóvel?</h2>
+      <p class="sub" data-i="anTexto">Anuncie com a Legacy Patrimony: avaliação, fotos, divulgação e atendimento completo até a venda. Preencha e fale direto no WhatsApp.</p>
+      <form class="form" id="formAnunciar">
+        <input name="nome" required placeholder="Seu nome" data-i-ph="phNome">
+        <input name="bairro" required placeholder="Bairro e cidade do imóvel" data-i-ph="phBairro">
+        <input name="valor" placeholder="Valor pretendido (opcional)" data-i-ph="phValor">
+        <button class="btn btn-ouro" type="submit" data-i="anBtn">Avaliar meu imóvel</button>
+      </form>
+    </div>
+    <div id="vip">
+      <h2 data-i="vipTitulo">Lista VIP · Off-market</h2>
+      <p class="sub" data-i="vipTexto">Imóveis que não vão para os portais e lançamentos em primeira mão, no Brasil e em Dubai.</p>
+      <form class="form" id="formVip">
+        <input name="nome" required placeholder="Seu nome" data-i-ph="phNome">
+        <select name="interesse">
+          <option value="Brasil" data-i="vipBrasil">Brasil</option>
+          <option value="Dubai">Dubai</option>
+          <option value="Off-market">Off-market</option>
+        </select>
+        <button class="btn btn-ouro" type="submit" data-i="vipBtn">Entrar na lista VIP</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="assets/logo-legacy.jpg" alt="Legacy Patrimony">
+  <div><strong style="color:var(--creme)">Legacy Patrimony</strong> · <span data-i="assinatura">Consultoria Imobiliária</span></div>
+  <p style="margin-top:10px"><span data-i="rodape1">Brasil e Internacional/Dubai · Atendimento em português, inglês e espanhol</span><br>
+  WhatsApp: <a href="https://wa.me/5531998931407" target="_blank" rel="noopener">(31) 99893-1407</a> ·
+  Instagram: <a href="https://www.instagram.com/raquel_liberatocorretora/" target="_blank" rel="noopener">@raquel_liberatocorretora</a></p>
+  <p style="margin-top:12px;font-size:.72rem" data-i="rodape2">Preços e disponibilidade sujeitos a confirmação. Financiamento sujeito à análise de crédito do banco. Nunca pedimos senha, código ou dados bancários por este site.</p>
+</footer>
+
+<a class="whats-fixo" href="https://wa.me/5531998931407?text=Ol%C3%A1!%20Vim%20pelo%20site%20Legacy%20Patrimony." target="_blank" rel="noopener">WhatsApp</a>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-in">
+    <button class="fechar" id="modalFechar" aria-label="Fechar">✕</button>
+    <div class="foto-grande" id="modalFoto"><img id="modalImg" src="" alt=""></div>
+    <div class="corpo">
+      <div class="preco" id="modalPreco"></div>
+      <h2 id="modalTitulo" style="margin-top:6px"></h2>
+      <p class="sub" id="modalLocal" style="margin-bottom:6px"></p>
+      <ul id="modalSpecs"></ul>
+      <div class="ctas">
+        <a class="btn btn-ouro" id="modalWhats" href="#" target="_blank" rel="noopener" data-i="modalWhats">Falar com a corretora</a>
+        <a class="btn btn-linha" id="modalInsta" href="#" target="_blank" rel="noopener" data-i="modalInsta">Ver todas as fotos/vídeo no Instagram</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-fechar" id="lbFechar" aria-label="Fechar">✕</button>
+  <img id="lbImg" src="" alt="">
+</div>
+
+<div class="cookies" id="cookies">
+  <span data-i="cookies">Usamos cookies para melhorar sua experiência e medir visitas, conforme a LGPD.</span>
+  <button id="cookiesOk" data-i="cookiesOk">Aceitar</button>
+</div>
+
+<script>
+const WHATS="https://wa.me/5531998931407";
+const IMOVEIS=[
+{cod:"LP-0010",titulo:"Sítio em condomínio",local:"Prudente de Morais / Matozinhos-MG",preco:null,img:"assets/imoveis/imovel-01.jpg",insta:"https://www.instagram.com/reel/Dgsv3nshOZu/",specs:["4 quartos, 1 suíte","Sauna e piscina aquecida","Área gourmet e quadra","Pomar e energia fotovoltaica","Portaria 24h"]},
+{cod:"LP-0011",titulo:"Casa em condomínio",local:"Lagoa Santa-MG",preco:6200000,img:"assets/imoveis/imovel-02.jpg",insta:"https://www.instagram.com/reel/DgsHB18hoKI/",specs:["5 suítes, 7 vagas","Elevador, adega e cinema","Sala de jogos e home office","Piscina de borda infinita, sauna e gourmet","DCE"]},
+{cod:"LP-0012",titulo:"Cobertura",local:"Palmares, Belo Horizonte-MG",preco:null,img:"assets/imoveis/imovel-03.jpg",insta:"https://www.instagram.com/reel/Dgs5N8ChZPG/",specs:["218 m²","3 quartos, 1 suíte, 3 banheiros","2 vagas e elevador","Área gourmet externa"]},
+{cod:"LP-0013",titulo:"Fazenda 250 hectares",local:"Região de Itaúna-MG",preco:25000000,img:"assets/imoveis/imovel-04.jpg",insta:"https://www.instagram.com/reel/Dgsu8-VBqjX/",specs:["Casa-sede com 6 quartos e 3 suítes","4 casas de caseiros","Estruturas de gado, galpões e oficina","Energia fotovoltaica","Nascentes, represa, córrego e rio","Piscina e área gourmet"]},
+{cod:"LP-0014",titulo:"Mansão",local:"Pampulha, Belo Horizonte-MG",preco:2950000,img:"assets/imoveis/imovel-05.jpg",insta:"https://www.instagram.com/reel/DgqcHr1B_pT/",specs:["5 quartos, 3 suítes master, 10 vagas","Mais de 1.000 m² informados","Piscina, academia e adega","Biblioteca e home office","Varanda com vista para a lagoa"]},
+{cod:"LP-0015",titulo:"Casa colonial",local:"Braúnas/Pampulha, Belo Horizonte-MG",preco:1299000,img:"assets/imoveis/imovel-06.jpg",insta:"https://www.instagram.com/reel/DgqXpaQh-Gq/",specs:["4 quartos, 1 suíte, 5 vagas","Edícula e pomar","1.000 m² informados","Perto da Orla e do Zoológico"]},
+{cod:"LP-0016",titulo:"Apartamento com área privativa",local:"Santa Branca, Belo Horizonte-MG",preco:776480,img:"assets/imoveis/imovel-07.jpg",insta:"https://www.instagram.com/reel/DfnUWhpviAg/",specs:["179 m²","2 quartos, 1 suíte, 2 vagas","Elevador","Área privativa com gourmet"]},
+{cod:"LP-0017",titulo:"Casa moderna linear em condomínio",local:"Vespasiano-MG",preco:1350000,img:"assets/imoveis/imovel-08.jpg",insta:"https://www.instagram.com/p/DaWun4fssyV/",specs:["4 quartos, suíte master com closet","2 semissuítes e home office","Lote de 400 m², 4 vagas","Gourmet e espaço para piscina","Lazer e segurança 24h"]},
+{cod:"LP-0018",titulo:"Casa",local:"Bandeirantes/Pampulha, Belo Horizonte-MG",preco:2500000,img:"assets/imoveis/imovel-09.jpg",insta:"https://www.instagram.com/p/DY8LmaWj-Zv/",specs:["500 m² informados","Moradia ou investimento"]},
+{cod:"LP-0019",titulo:"Casa semi-mobiliada em condomínio",local:"Lagoa Santa-MG",preco:2490000,img:"assets/imoveis/imovel-10.jpg",insta:"https://www.instagram.com/p/DYZ2Jp9Nxiq/",specs:["4 quartos","Móveis planejados, semi-mobiliada","Ar-condicionado"]},
+{cod:"LP-0020",titulo:"Casa com piscina e energia fotovoltaica",local:"Agenor Teixeira, Pedro Leopoldo-MG",preco:750000,img:"assets/imoveis/imovel-11.jpg",insta:"https://www.instagram.com/p/DQkAVhtj7IP/",specs:["4 quartos, 1 suíte master, 2 vagas","Lote de 558 m²","Piscina e área gourmet","Aquecedor solar e fotovoltaica"]},
+{cod:"LP-0021",titulo:"Cobertura decorada",local:"Liberdade/Aeroporto, Belo Horizonte-MG",preco:840000,img:"assets/imoveis/imovel-12.jpg",insta:"https://www.instagram.com/p/DKsgVCWvpsF/",specs:["2 quartos, 1 vaga","Decorada","Região Liberdade/Aeroporto/UFMG"]}
+];
+const I18N={
+pt:{assinatura:"Consultoria Imobiliária",navBrasil:"Brasil",navIntl:"Internacional",navEquipe:"Equipe",navAnunciar:"Anunciar",heroSelo:"Brasil · Internacional · Dubai",heroTitulo:"Seu próximo imóvel, com consultoria de verdade.",heroTexto:"Imóveis a partir de R$ 300 mil, lançamentos e oportunidades off-market no Brasil, e projetos internacionais com Dubai em destaque. Atendimento direto com nossa equipe, do primeiro clique à escritura.",heroBtn1:"Ver imóveis",heroBtn2:"Falar no WhatsApp",brTitulo1:"Imóveis no",brSub:"Seleção a partir de R$ 300 mil. Toque na foto para ver o imóvel completo e falar direto com a corretora.",buscaPh:"Buscar cidade, bairro ou condomínio…",precoTodos:"Todos os preços",preco1:"Até R$ 1 milhão",preco3:"Até R$ 3 milhões",precoAcima:"Acima de R$ 3 milhões",ordPadrao:"Ordenar: destaque",ordMenor:"Menor preço",ordMaior:"Maior preço",avisoPrevia:"Prévia para conferência da equipe: disponibilidade, preço atual e autorização de cada imóvel são confirmados antes da divulgação pública definitiva.",intlTitulo1:"Internacional",intlTexto:"Projetos em Dubai em análise. Parceria internacional em formalização. Cadastre-se na lista VIP para receber os lançamentos assim que forem liberados para o Brasil, com tabela oficial e condições de pagamento.",intlBtn:"Entrar na lista VIP Dubai",estTitulo:"Estrutura completa para você",estSub:"Você não compra só um imóvel: compra segurança em cada etapa.",est1t:"Equipe jurídica",est1p:"Análise de documentação, contrato e escritura com acompanhamento jurídico.",est2t:"Correspondente bancário",est2p:"Financiamento com análise nos principais bancos: Inter, Itaú, Caixa, Bradesco, Santander e C6 Bank. Aprovação sempre sujeita à análise do banco.",est3t:"Despachante",est3p:"Documentação, regularização e trâmites de cartório sem dor de cabeça.",est4t:"Avaliação de imóvel",est4p:"Avaliação para vender ou comprar pelo preço justo de mercado.",est5t:"Atendimento internacional",est5p:"Suporte para investidores no Brasil e no exterior, em português, inglês e espanhol.",est6t:"Pós-venda",est6p:"Acompanhamento depois da assinatura, até a entrega das chaves.",eqTitulo:"Nossa equipe",eqSub:"Atendimento direto, sem robô e sem enrolação.",corretora:"Corretora",corretor:"Corretor",anTitulo:"Quer vender seu imóvel?",anTexto:"Anuncie com a Legacy Patrimony: avaliação, fotos, divulgação e atendimento completo até a venda. Preencha e fale direto no WhatsApp.",phNome:"Seu nome",phBairro:"Bairro e cidade do imóvel",phValor:"Valor pretendido (opcional)",anBtn:"Avaliar meu imóvel",vipTitulo:"Lista VIP · Off-market",vipTexto:"Imóveis que não vão para os portais e lançamentos em primeira mão, no Brasil e em Dubai.",vipBrasil:"Brasil",vipBtn:"Entrar na lista VIP",rodape1:"Brasil e Internacional/Dubai · Atendimento em português, inglês e espanhol",rodape2:"Preços e disponibilidade sujeitos a confirmação. Financiamento sujeito à análise de crédito do banco. Nunca pedimos senha, código ou dados bancários por este site.",modalWhats:"Falar com a corretora",modalInsta:"Ver todas as fotos/vídeo no Instagram",cookies:"Usamos cookies para melhorar sua experiência e medir visitas, conforme a LGPD.",cookiesOk:"Aceitar",precoConfirmar:"Preço a confirmar",toque:"Toque para ver"},
+en:{assinatura:"Real Estate Advisory",navBrasil:"Brazil",navIntl:"International",navEquipe:"Team",navAnunciar:"Sell",heroSelo:"Brazil · International · Dubai",heroTitulo:"Your next property, with real advisory.",heroTexto:"Properties from R$ 300,000, new developments and off-market opportunities in Brazil, plus international projects with Dubai in the spotlight. Direct service from our team, from first click to closing.",heroBtn1:"View properties",heroBtn2:"Chat on WhatsApp",brTitulo1:"Properties in",brSub:"Selection from R$ 300,000. Tap a photo to see the full property and talk directly to our broker.",buscaPh:"Search city, neighborhood…",precoTodos:"All prices",preco1:"Up to R$ 1 million",preco3:"Up to R$ 3 million",precoAcima:"Above R$ 3 million",ordPadrao:"Sort: featured",ordMenor:"Lowest price",ordMaior:"Highest price",avisoPrevia:"Team review preview: availability, current price and authorization for each property are confirmed before final public release.",intlTitulo1:"International",intlTexto:"Dubai projects under review. International partnership being formalized. Join the VIP list to receive launches as soon as they are released for Brazil, with official price lists and payment terms.",intlBtn:"Join the Dubai VIP list",estTitulo:"Complete structure for you",estSub:"You are not just buying a property: you are buying safety at every step.",est1t:"Legal team",est1p:"Document, contract and deed review with legal support.",est2t:"Banking correspondent",est2p:"Financing reviewed with major banks: Inter, Itaú, Caixa, Bradesco, Santander and C6 Bank. Approval always subject to bank analysis.",est3t:"Documentation agent",est3p:"Paperwork, regularization and notary steps without headaches.",est4t:"Property valuation",est4p:"Valuation to sell or buy at a fair market price.",est5t:"International service",est5p:"Support for investors in Brazil and abroad, in Portuguese, English and Spanish.",est6t:"After-sales",est6p:"Follow-up after signing, until you get the keys.",eqTitulo:"Our team",eqSub:"Direct service, no robots, no runaround.",corretora:"Broker",corretor:"Broker",anTitulo:"Want to sell your property?",anTexto:"List with Legacy Patrimony: valuation, photos, marketing and full service until the sale. Fill in and talk directly on WhatsApp.",phNome:"Your name",phBairro:"Property neighborhood and city",phValor:"Asking price (optional)",anBtn:"Value my property",vipTitulo:"VIP List · Off-market",vipTexto:"Properties that never reach the portals and first-hand launches, in Brazil and Dubai.",vipBrasil:"Brazil",vipBtn:"Join the VIP list",rodape1:"Brazil and International/Dubai · Service in Portuguese, English and Spanish",rodape2:"Prices and availability subject to confirmation. Financing subject to bank credit analysis. We never ask for passwords, codes or bank details on this site.",modalWhats:"Talk to the broker",modalInsta:"See all photos/video on Instagram",cookies:"We use cookies to improve your experience and measure visits, under Brazilian LGPD.",cookiesOk:"Accept",precoConfirmar:"Price on request",toque:"Tap to view"},
+es:{assinatura:"Consultoría Inmobiliaria",navBrasil:"Brasil",navIntl:"Internacional",navEquipe:"Equipo",navAnunciar:"Vender",heroSelo:"Brasil · Internacional · Dubái",heroTitulo:"Tu próximo inmueble, con consultoría de verdad.",heroTexto:"Inmuebles desde R$ 300 mil, lanzamientos y oportunidades off-market en Brasil, y proyectos internacionales con Dubái en destaque. Atención directa de nuestro equipo, del primer clic a la escritura.",heroBtn1:"Ver inmuebles",heroBtn2:"Hablar por WhatsApp",brTitulo1:"Inmuebles en",brSub:"Selección desde R$ 300 mil. Toca la foto para ver el inmueble completo y hablar directo con la corredora.",buscaPh:"Buscar ciudad, barrio…",precoTodos:"Todos los precios",preco1:"Hasta R$ 1 millón",preco3:"Hasta R$ 3 millones",precoAcima:"Más de R$ 3 millones",ordPadrao:"Ordenar: destacados",ordMenor:"Menor precio",ordMaior:"Mayor precio",avisoPrevia:"Vista previa del equipo: disponibilidad, precio actual y autorización de cada inmueble se confirman antes de la publicación definitiva.",intlTitulo1:"Internacional",intlTexto:"Proyectos en Dubái en análisis. Alianza internacional en formalización. Únete a la lista VIP para recibir los lanzamientos cuando se liberen para Brasil, con tabla oficial y condiciones de pago.",intlBtn:"Entrar en la lista VIP Dubái",estTitulo:"Estructura completa para ti",estSub:"No compras solo un inmueble: compras seguridad en cada etapa.",est1t:"Equipo jurídico",est1p:"Análisis de documentación, contrato y escritura con acompañamiento jurídico.",est2t:"Corresponsal bancario",est2p:"Financiamiento con análisis en los principales bancos: Inter, Itaú, Caixa, Bradesco, Santander y C6 Bank. Aprobación siempre sujeta al análisis del banco.",est3t:"Gestor documental",est3p:"Documentación, regularización y trámites sin dolores de cabeza.",est4t:"Valuación de inmueble",est4p:"Valuación para vender o comprar al precio justo de mercado.",est5t:"Atención internacional",est5p:"Soporte para inversores en Brasil y el exterior, en portugués, inglés y español.",est6t:"Posventa",est6p:"Acompañamiento después de la firma, hasta la entrega de llaves.",eqTitulo:"Nuestro equipo",eqSub:"Atención directa, sin robots y sin vueltas.",corretora:"Corredora",corretor:"Corredor",anTitulo:"¿Quieres vender tu inmueble?",anTexto:"Publica con Legacy Patrimony: valuación, fotos, difusión y atención completa hasta la venta. Completa y habla directo por WhatsApp.",phNome:"Tu nombre",phBairro:"Barrio y ciudad del inmueble",phValor:"Precio pretendido (opcional)",anBtn:"Valuar mi inmueble",vipTitulo:"Lista VIP · Off-market",vipTexto:"Inmuebles que no llegan a los portales y lanzamientos en primera mano, en Brasil y Dubái.",vipBrasil:"Brasil",vipBtn:"Entrar en la lista VIP",rodape1:"Brasil e Internacional/Dubái · Atención en portugués, inglés y español",rodape2:"Precios y disponibilidad sujetos a confirmación. Financiamiento sujeto al análisis de crédito del banco. Nunca pedimos contraseñas, códigos ni datos bancarios en este sitio.",modalWhats:"Hablar con la corredora",modalInsta:"Ver todas las fotos/video en Instagram",cookies:"Usamos cookies para mejorar tu experiencia y medir visitas, conforme a la LGPD.",cookiesOk:"Aceptar",precoConfirmar:"Precio a confirmar",toque:"Toca para ver"}
+};
+let lang="pt";
+const fmt=v=>v?v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0}):I18N[lang].precoConfirmar;
+function render(){
+  const q=document.getElementById("busca").value.toLowerCase();
+  const max=+document.getElementById("filtroPreco").value;
+  const ord=document.getElementById("ordenar").value;
+  let lista=IMOVEIS.filter(i=>(i.titulo+" "+i.local+" "+i.cod).toLowerCase().includes(q));
+  if(max===999999999)lista=lista.filter(i=>i.preco&&i.preco>3000000);
+  else if(max>0)lista=lista.filter(i=>i.preco&&i.preco<=max);
+  if(ord==="menor")lista.sort((a,b)=>(a.preco||1e12)-(b.preco||1e12));
+  if(ord==="maior")lista.sort((a,b)=>(b.preco||0)-(a.preco||0));
+  document.getElementById("grade").innerHTML=lista.map(i=>`
+    <article class="card" onclick="abrir('${i.cod}')">
+      <div class="foto"><img loading="lazy" src="${i.img}" alt="${i.titulo} — ${i.local}"><span class="cod">${i.cod}</span><span class="toque">${I18N[lang].toque}</span></div>
+      <div class="corpo"><div class="preco">${fmt(i.preco)}</div><h3>${i.titulo}</h3><div class="local">${i.local}</div>
+      <div class="specs">${i.specs.slice(0,3).join(" · ")}</div></div>
+    </article>`).join("");
+}
+function abrir(cod){
+  const i=IMOVEIS.find(x=>x.cod===cod);if(!i)return;
+  document.getElementById("modalImg").src=i.img;
+  document.getElementById("modalImg").alt=i.titulo+" — "+i.local;
+  document.getElementById("modalPreco").textContent=fmt(i.preco);
+  document.getElementById("modalTitulo").textContent=i.titulo+" · "+i.cod;
+  document.getElementById("modalLocal").textContent=i.local;
+  document.getElementById("modalSpecs").innerHTML=i.specs.map(s=>`<li>${s}</li>`).join("");
+  const msg=encodeURIComponent(`Olá, Raquel! Vim pelo site Legacy Patrimony e quero saber mais do imóvel ${i.cod} — ${i.titulo}, ${i.local}, ${fmt(i.preco)}.`);
+  document.getElementById("modalWhats").href=`${WHATS}?text=${msg}`;
+  document.getElementById("modalInsta").href=i.insta;
+  document.getElementById("modal").classList.add("aberto");
+  document.body.style.overflow="hidden";
+  history.replaceState(null,"","?imovel="+i.cod+"&src=site");
+}
+function fechar(){document.getElementById("modal").classList.remove("aberto");document.body.style.overflow="";}
+document.getElementById("modalFechar").onclick=fechar;
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")fechar();});
+document.getElementById("modalFoto").onclick=()=>{
+  document.getElementById("lbImg").src=document.getElementById("modalImg").src;
+  document.getElementById("lightbox").classList.add("aberto");
+};
+document.getElementById("lbFechar").onclick=()=>document.getElementById("lightbox").classList.remove("aberto");
+document.getElementById("lightbox").addEventListener("click",e=>{if(e.target.id==="lightbox")e.target.classList.remove("aberto");});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){fechar();document.getElementById("lightbox").classList.remove("aberto");}});
+["busca","filtroPreco","ordenar"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+document.querySelectorAll(".idiomas button").forEach(b=>b.onclick=()=>{
+  lang=b.dataset.lang;
+  document.querySelectorAll(".idiomas button").forEach(x=>x.classList.toggle("ativo",x===b));
+  document.documentElement.lang=lang==="pt"?"pt-BR":lang;
+  document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(I18N[lang][k])el.textContent=I18N[lang][k];});
+  document.querySelectorAll("[data-i-ph]").forEach(el=>{const k=el.dataset.iPh;if(I18N[lang][k])el.placeholder=I18N[lang][k];});
+  render();
+});
+document.getElementById("formAnunciar").onsubmit=e=>{
+  e.preventDefault();const f=new FormData(e.target);
+  const msg=encodeURIComponent(`Olá! Sou ${f.get("nome")} e quero avaliar meu imóvel em ${f.get("bairro")}. Valor pretendido: ${f.get("valor")||"a avaliar"}. Vim pelo site Legacy Patrimony.`);
+  window.open(`${WHATS}?text=${msg}`,"_blank");
+};
+document.getElementById("formVip").onsubmit=e=>{
+  e.preventDefault();const f=new FormData(e.target);
+  const msg=encodeURIComponent(`Olá! Sou ${f.get("nome")} e quero entrar na lista VIP Legacy Patrimony (${f.get("interesse")}).`);
+  window.open(`${WHATS}?text=${msg}`,"_blank");
+};
+if(!localStorage.getItem("lp-cookies"))document.getElementById("cookies").style.display="block";
+document.getElementById("cookiesOk").onclick=()=>{localStorage.setItem("lp-cookies","1");document.getElementById("cookies").style.display="none";};
+render();
+const param=new URLSearchParams(location.search).get("imovel");
+if(param)abrir(param);
+</script>
+</body>
+</html>
