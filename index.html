@@ -323,7 +323,7 @@ function abrir(cod){
   document.getElementById("modalTitulo").textContent=i.titulo+" · "+i.cod;
   document.getElementById("modalLocal").textContent=i.local;
   document.getElementById("modalSpecs").innerHTML=i.specs.map(s=>`<li>${s}</li>`).join("");
-  const msg=encodeURIComponent(`Olá, Raquel! Vim pelo site Legacy Patrimony e quero saber mais do imóvel ${i.cod} — ${i.titulo}, ${i.local}, ${fmt(i.preco)}.`);
+  const msg=encodeURIComponent(`Olá, Raquel! Vim pelo site Legacy Patrimony e quero saber mais do imóvel ${i.cod} — ${i.titulo}, ${i.local}, ${fmt(i.preco)}. Link: https://legacypatrimony.onrender.com/?imovel=${i.cod}&src=site`);
   document.getElementById("modalWhats").href=`${WHATS}?text=${msg}`;
   document.getElementById("modalWhats").onclick=()=>registrarLead({tipo:"imovel",cod:i.cod,titulo:i.titulo,local:i.local,preco:i.preco,origem:"site"});
   document.getElementById("modalInsta").href=i.insta;document.getElementById("modalInsta").textContent=i.insta.includes("/reel/")?I18N[lang].modalInstaVideo:I18N[lang].modalInstaFotos;
