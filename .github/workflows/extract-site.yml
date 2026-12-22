@@ -1,0 +1,31 @@
+name: Extract site
+on:
+  push:
+    paths:
+      - '.github/workflows/extract-site.yml'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract ZIP to root
+        run: |
+          set -e
+          rm -rf /tmp/site && mkdir -p /tmp/site
+          unzip -q legacypatrimony-site.zip -d /tmp/site
+          SRC=/tmp/site
+          if [ -d /tmp/site/legacypatrimony-site ]; then SRC=/tmp/site/legacypatrimony-site; fi
+          ls -la "$SRC"
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "$SRC"/. .
+          rm -rf legacypatrimony-site legacypatrimony-site.zip .github/workflows/extract-site.yml
+          rmdir .github/workflows 2>/dev/null || true
+          rmdir .github 2>/dev/null || true
+          ls -la
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m 'Atualiza site final foto Raquel e endpoint CRM' || echo 'Sem mudancas'
+          git push
