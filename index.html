@@ -117,7 +117,7 @@ footer img{width:56px;height:56px;border-radius:50%;margin:0 auto 14px;object-fi
     <p data-i="heroTexto">Imóveis a partir de R$ 270 mil, lançamentos e oportunidades off-market no Brasil, e projetos internacionais com Dubai em destaque. Atendimento direto com nossa equipe, do primeiro clique à escritura.</p>
     <div class="ctas">
       <a class="btn btn-ouro" href="#brasil" data-i="heroBtn1">Ver imóveis</a>
-      <a class="btn btn-linha" href="https://wa.me/5531998931407?text=Ol%C3%A1!%20Vim%20pelo%20site%20Legacy%20Patrimony%20e%20quero%20atendimento." target="_blank" rel="noopener" data-i="heroBtn2">Falar no WhatsApp</a>
+      <a class="btn btn-linha" href="https://wa.me/5531998931407?text=Ol%C3%A1!%20Vim%20pelo%20site%20Legacy%20Patrimony%20e%20quero%20atendimento.%20Link%3A%20https%3A%2F%2Flegacypatrimony.onrender.com%2F" target="_blank" rel="noopener" data-i="heroBtn2">Falar no WhatsApp</a>
     </div>
   </div>
 </div>
@@ -213,12 +213,12 @@ footer img{width:56px;height:56px;border-radius:50%;margin:0 auto 14px;object-fi
   <img src="assets/logo-legacy.jpg" alt="Legacy Patrimony">
   <div><strong style="color:var(--creme)">Legacy Patrimony</strong> · <span data-i="assinatura">Consultoria Imobiliária</span></div>
   <p style="margin-top:10px"><span data-i="rodape1">Brasil e Internacional/Dubai · Atendimento em português, inglês e espanhol</span><br>
-  WhatsApp: <a href="https://wa.me/5531998931407" target="_blank" rel="noopener">(31) 99893-1407</a> ·
+  WhatsApp: <a href="https://wa.me/5531998931407?text=Ol%C3%A1!%20Vim%20pelo%20site%20Legacy%20Patrimony.%20Link%3A%20https%3A%2F%2Flegacypatrimony.onrender.com%2F" target="_blank" rel="noopener">(31) 99893-1407</a> ·
   Instagram: <a href="https://www.instagram.com/raquel_liberatocorretora/" target="_blank" rel="noopener">@raquel_liberatocorretora</a></p>
   <p style="margin-top:12px;font-size:.72rem" data-i="rodape2">Preços e disponibilidade sujeitos a confirmação. Financiamento sujeito à análise de crédito do banco. Nunca pedimos senha, código ou dados bancários por este site.</p>
 </footer>
 
-<a class="whats-fixo" href="https://wa.me/5531998931407?text=Ol%C3%A1!%20Vim%20pelo%20site%20Legacy%20Patrimony." target="_blank" rel="noopener">WhatsApp</a>
+<a class="whats-fixo" id="whatsFixo" href="https://wa.me/5531998931407?text=Ol%C3%A1!%20Vim%20pelo%20site%20Legacy%20Patrimony.%20Link%3A%20https%3A%2F%2Flegacypatrimony.onrender.com%2F" target="_blank" rel="noopener">WhatsApp</a>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <div class="modal-in">
@@ -232,6 +232,8 @@ footer img{width:56px;height:56px;border-radius:50%;margin:0 auto 14px;object-fi
       <ul id="modalSpecs"></ul>
       <div class="ctas">
         <a class="btn btn-ouro" id="modalWhats" href="#" target="_blank" rel="noopener" data-i="modalWhats">Falar com a corretora</a>
+        <a class="btn btn-linha" id="modalVisita" href="#" target="_blank" rel="noopener">Agendar visita</a>
+        <a class="btn btn-linha" id="modalCompartilhar" href="#" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
         <a class="btn btn-linha" id="modalInsta" href="#" target="_blank" rel="noopener">Ver vídeo no Instagram</a>
       </div>
     </div>
@@ -289,6 +291,9 @@ es:{assinatura:"Consultoría Inmobiliaria",navBrasil:"Brasil",navIntl:"Internaci
 };
 let lang="pt";let abaAtual="todos";
 const fmt=v=>v?v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0}):I18N[lang].precoConfirmar;
+const linkImovel=i=>`https://legacypatrimony.onrender.com/?imovel=${i.cod}&src=site`;
+const msgImovel=(i,acao="quero saber mais do")=>encodeURIComponent(`Olá, Raquel! Vim pelo site Legacy Patrimony e ${acao} imóvel ${i.cod} — ${i.titulo}, ${i.local}, ${fmt(i.preco)}. Link: ${linkImovel(i)}`);
+const whatsImovel=(i,acao)=>`${WHATS}?text=${msgImovel(i,acao)}`;
 function render(){
   const q=document.getElementById("busca").value.toLowerCase();
   const max=+document.getElementById("filtroPreco").value;
@@ -308,7 +313,8 @@ function render(){
     <article class="card" onclick="abrir('${i.cod}')">
       <div class="foto"><img loading="lazy" src="${i.img}" alt="${i.titulo} — ${i.local}"><span class="cod">${i.cod}${i.destaque?" · Destaque":""}${i.alugado?" · Já alugado":""}</span><span class="toque">${I18N[lang].toque}</span></div>
       <div class="corpo"><div class="preco">${fmt(i.preco)}</div><h3>${i.titulo}</h3><div class="local">${i.local}</div>
-      <div class="specs">${i.specs.slice(0,3).join(" · ")}</div></div>
+      <div class="specs">${i.specs.slice(0,3).join(" · ")}</div>
+      <a class="btn btn-ouro" style="margin-top:12px;display:inline-block" href="${whatsImovel(i)}" target="_blank" rel="noopener" onclick="event.stopPropagation();registrarLead({tipo:'imovel',cod:'${i.cod}',titulo:'${i.titulo}',local:'${i.local}',preco:${i.preco||"null"},origem:'site-card'})">WhatsApp deste imóvel</a></div>
     </article>`).join(""):`<p class="sub">Nenhum imóvel confirmado nesta aba no momento. Fale com a corretora para receber as próximas oportunidades.</p>`;
 }
 let galeriaAtual=[],fotoAtual=0,imovelAtual=null;
@@ -323,15 +329,17 @@ function abrir(cod){
   document.getElementById("modalTitulo").textContent=i.titulo+" · "+i.cod;
   document.getElementById("modalLocal").textContent=i.local;
   document.getElementById("modalSpecs").innerHTML=i.specs.map(s=>`<li>${s}</li>`).join("");
-  const msg=encodeURIComponent(`Olá, Raquel! Vim pelo site Legacy Patrimony e quero saber mais do imóvel ${i.cod} — ${i.titulo}, ${i.local}, ${fmt(i.preco)}. Link: https://legacypatrimony.onrender.com/?imovel=${i.cod}&src=site`);
-  document.getElementById("modalWhats").href=`${WHATS}?text=${msg}`;
-  document.getElementById("modalWhats").onclick=()=>registrarLead({tipo:"imovel",cod:i.cod,titulo:i.titulo,local:i.local,preco:i.preco,origem:"site"});
+  document.getElementById("modalWhats").href=whatsImovel(i);
+  document.getElementById("modalVisita").href=whatsImovel(i,"quero agendar uma visita ao");
+  document.getElementById("modalCompartilhar").href=`https://wa.me/?text=${encodeURIComponent(`Veja este imóvel na Legacy Patrimony: ${i.cod} — ${i.titulo}, ${i.local}, ${fmt(i.preco)}. Link: ${linkImovel(i)}`)}`;
+  document.getElementById("whatsFixo").href=whatsImovel(i);
+  ["modalWhats","modalVisita"].forEach(id=>document.getElementById(id).onclick=()=>registrarLead({tipo:"imovel",cod:i.cod,titulo:i.titulo,local:i.local,preco:i.preco,origem:"site"}));
   document.getElementById("modalInsta").href=i.insta;document.getElementById("modalInsta").textContent=i.insta.includes("/reel/")?I18N[lang].modalInstaVideo:I18N[lang].modalInstaFotos;
   document.getElementById("modal").classList.add("aberto");
   document.body.style.overflow="hidden";
   history.replaceState(null,"","?imovel="+i.cod+"&src=site");
 }
-function fechar(){document.getElementById("modal").classList.remove("aberto");document.body.style.overflow="";}
+function fechar(){document.getElementById("modal").classList.remove("aberto");document.body.style.overflow="";imovelAtual=null;document.getElementById("whatsFixo").href=`${WHATS}?text=${encodeURIComponent("Olá! Vim pelo site Legacy Patrimony. Link: https://legacypatrimony.onrender.com/")}`;history.replaceState(null,"","/");}
 document.getElementById("modalFechar").onclick=fechar;
 document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")fechar();});
 document.getElementById("modalFoto").onclick=()=>{
@@ -356,12 +364,12 @@ document.querySelectorAll(".idiomas button").forEach(b=>b.onclick=()=>{
 });
 document.getElementById("formAnunciar").onsubmit=e=>{
   e.preventDefault();const f=new FormData(e.target);
-  const msg=encodeURIComponent(`Olá! Sou ${f.get("nome")} e quero avaliar meu imóvel em ${f.get("bairro")}. Valor pretendido: ${f.get("valor")||"a avaliar"}. Vim pelo site Legacy Patrimony.`);
+  const msg=encodeURIComponent(`Olá! Sou ${f.get("nome")} e quero avaliar meu imóvel em ${f.get("bairro")}. Valor pretendido: ${f.get("valor")||"a avaliar"}. Vim pelo site Legacy Patrimony. Link: https://legacypatrimony.onrender.com/`);
   registrarLead({tipo:"avaliar",nome:f.get("nome"),local:f.get("bairro"),valor:f.get("valor"),origem:"site"});window.open(`${WHATS}?text=${msg}`,"_blank");
 };
 document.getElementById("formVip").onsubmit=e=>{
   e.preventDefault();const f=new FormData(e.target);
-  const msg=encodeURIComponent(`Olá! Sou ${f.get("nome")} e quero entrar na lista VIP Legacy Patrimony (${f.get("interesse")}).`);
+  const msg=encodeURIComponent(`Olá! Sou ${f.get("nome")} e quero entrar na lista VIP Legacy Patrimony (${f.get("interesse")}). Link: https://legacypatrimony.onrender.com/`);
   registrarLead({tipo:"vip",nome:f.get("nome"),interesse:f.get("interesse"),origem:"site"});window.open(`${WHATS}?text=${msg}`,"_blank");
 };
 if(!localStorage.getItem("lp-cookies"))document.getElementById("cookies").style.display="block";
