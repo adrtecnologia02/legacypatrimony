@@ -1,0 +1,31 @@
+name: Extrair site do ZIP
+on:
+  push:
+    paths:
+      - 'legacypatrimony-site.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extrair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair ZIP e commitar na main
+        run: |
+          set -e
+          mkdir -p /tmp/site
+          unzip -q legacypatrimony-site.zip -d /tmp/site
+          SRC=/tmp/site
+          if [ -d /tmp/site/legacypatrimony-site ]; then SRC=/tmp/site/legacypatrimony-site; fi
+          test -f "$SRC/index.html"
+          test -f "$SRC/render.yaml"
+          test -f "$SRC/assets/raquel.jpg"
+          rsync -a --delete --exclude='.git/' --exclude='.github/' --exclude='legacypatrimony-site.zip' "$SRC"/ ./
+          rm -f legacypatrimony-site.zip
+          rm -f .github/workflows/extrair-site.yml
+          git config user.name "adrtecnologia02"
+          git config user.email "adrtecnologia02@users.noreply.github.com"
+          git add -A
+          git commit -m "Atualiza galeria com fotos reais e foto da Raquel"
+          git push
